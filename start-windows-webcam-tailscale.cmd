@@ -17,4 +17,4 @@ if not exist "%FFMPEG%" (
 start "MediaMTX" /b "%ROOT%mediamtx.exe" "%ROOT%mediamtx.yml"
 timeout /t 2 /nobreak >nul
 
-"%FFMPEG%" -hide_banner -loglevel warning -f dshow -thread_queue_size 512 -video_size 1280x720 -framerate 30 -i video="OV02C10" -vf fps=10 -an -c:v libx264 -preset veryfast -tune zerolatency -profile:v high -pix_fmt yuv420p -g 20 -b:v 2M -maxrate 2M -bufsize 4M -f rtsp -rtsp_transport tcp rtsp://100.79.102.77:8554/windows_webcam
+"%FFMPEG%" -hide_banner -loglevel warning -f dshow -thread_queue_size 512 -video_size 1280x720 -framerate 30 -i video="OV02C10" -vf fps=10 -an -c:v libx264 -preset veryfast -tune zerolatency -profile:v high -pix_fmt yuv420p -g 20 -b:v 2M -maxrate 2M -bufsize 4M -f rtsp -rtsp_transport tcp rtsp://10.250.32.120:8554/windows_webcam

@@ -60,18 +60,18 @@ authMethod: internal
 # Internal authentication.
 # Enabled users.
 authInternalUsers:
-  # Local FFmpeg publisher through the Windows Tailscale interface.
+  # Local FFmpeg publisher through the Windows LAN interface.
   - user: any
     pass:
-    ips: ["100.79.102.77"]
+    ips: ["10.250.32.120"]
     permissions:
       - action: publish
         path: windows_webcam
 
-  # Frigate reader through the TrueNAS Tailscale interface.
+  # Frigate reader through the TrueNAS LAN interface.
   - user: any
     pass:
-    ips: ["100.73.40.119"]
+    ips: ["10.250.32.64"]
     permissions:
       - action: read
         path: windows_webcam
@@ -246,7 +246,7 @@ rtspTransports: [tcp]
 # Available values are "no", "strict", "optional".
 rtspEncryption: "no"
 # Address of the TCP/RTSP listener. This is needed only when encryption is "no" or "optional".
-rtspAddress: 100.79.102.77:8554
+rtspAddress: 10.250.32.120:8554
 # Address of the TCP/RTSPS listener. This is needed only when encryption is "strict" or "optional".
 rtspsAddress: :8322
 # Address of the UDP/RTP listener. This is needed only when "udp" is in rtspTransports and encryption is "no" or "optional".
